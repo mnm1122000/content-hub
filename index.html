@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8">
+<title>Content hub</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Content hub">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#101214" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<style>.g-on,.g-on body{overflow:hidden}#gate{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto}#gate .in{max-width:460px;padding-block:28px calc(28px + env(safe-area-inset-bottom,0px))}#gate h1{font-size:30px;font-weight:800;margin-bottom:8px}#gate p{color:var(--mut)}#gate form{display:grid;gap:8px;margin-top:24px}#gate label{font-weight:600}#g-c{font-size:19px;font-variant-numeric:tabular-nums}#gate #g-e{color:var(--warnink);background:var(--warn);border-radius:10px;padding:10px 14px}#gate #g-e:empty{display:none}#gate .b{width:100%;margin-top:10px}.g-top{display:grid;height:120px}.g-top i:nth-child(1){background:#00305b}.g-top i:nth-child(2){background:#0f6b70}.g-top i:nth-child(3){background:#b3122b}#gate ol{list-style:decimal;padding-left:24px;margin:20px 0 24px;font-size:18px;line-height:1.45}#gate li{padding:6px 0 6px 4px}#gate .g-k{font-size:22px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;user-select:all;-webkit-user-select:all;margin-bottom:14px}[hidden]{display:none!important}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101214);--ink:light-dark(#15181b,#f1f2f3);--mut:light-dark(#565d64,#a7adb4);--line:light-dark(#dcdfe2,#2d3238);--soft:light-dark(#f2f3f4,#1a1e22);--warn:light-dark(#fff0cc,#3a2e10);--warnink:light-dark(#5c4100,#ffdf94)}
+:root,[style*="--c:"]{--ca:light-dark(var(--c,#15181b),oklch(from var(--c,#f1f2f3) .8 min(c,.11) h))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@supports not (color:light-dark(#fff,#000)){:root{color-scheme:light;--bg:#fff;--ink:#15181b;--mut:#565d64;--line:#dcdfe2;--soft:#f2f3f4;--warn:#fff0cc;--warnink:#5c4100}:root,[style*="--c:"]{--ca:var(--c,#15181b)}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding:80px 0 110px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+::selection{background:var(--ca);color:var(--bg)}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}h1,h2,h3{line-height:1.15;text-wrap:balance}ul,ol{list-style:none}
+button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
+:focus-visible{outline:3px solid var(--ca);outline-offset:2px}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.in{max-width:760px;margin:auto;padding-inline:18px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
+.top h1{font-size:22px;font-weight:800}.top p{color:var(--mut)}
+#msg{background:var(--warn);color:var(--warnink);position:sticky;top:0;z-index:5}#msg p{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:8px;min-height:52px}#msg button{border:0;background:none;font-weight:800;text-decoration:underline;min-height:44px;padding:0 6px;flex:none}#msg:empty{display:none}
+/* the three company bands */
+.band{display:block;background:var(--c);color:#fff;text-decoration:none}
+.band .in{display:grid;grid-template-columns:1fr auto;align-items:end;gap:14px;padding-block:18px 16px;min-height:clamp(118px,16vh,170px)}
+.band h2{font-size:30px;font-weight:800;letter-spacing:-.01em}.band p{margin-top:4px;color:#ffffffe0}
+.band b{display:block;font-size:17px;font-weight:600;margin-top:10px;color:#fff}
+.band .n{text-align:right;line-height:1.1}.band .n strong{display:block;font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}.band .n span{font-size:14px}
+.band:focus-visible{outline-color:#fff;outline-offset:-6px}.band:active{filter:brightness(1.15)}
+.sec{padding-block:30px 8px}.sec h2{font-size:21px;font-weight:800;margin-bottom:12px}
+.find{position:relative;margin-top:22px}.find svg{position:absolute;left:14px;top:13px;color:var(--mut)}
+input,select,textarea{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}
+.find input{padding-left:46px}::placeholder{color:var(--mut);opacity:1}
+.note{background:var(--warn);color:var(--warnink);border-radius:10px;padding:12px 14px;margin-bottom:12px}.note+.note{margin-top:-4px}
+.note li+li{margin-top:6px}.note b{display:block}
+/* rows */
+.day{padding-top:14px}.day h3{font-size:16px;font-weight:800;padding-bottom:4px}
+.row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;align-items:start}
+.row:active{background:var(--soft)}.row strong{font-size:18px;line-height:1.25;font-weight:600}
+.row .i{grid-column:1/-1;color:var(--mut)}.row .m{grid-column:1/-1;font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:2px 12px}
+.row .m b{color:var(--ca);font-weight:600}
+.tag{font-size:14px;line-height:1;padding:7px 10px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.tag.a{border-color:transparent;background:color-mix(in oklab,var(--ca),var(--bg) 84%);color:var(--ca);font-weight:600}.tag.z{border-color:transparent;background:var(--ca);color:var(--bg);font-weight:600}
+.co{font-weight:600;color:var(--ca)}
+/* company page */
+.head{background:var(--c);color:#fff}.head .in{padding-block:8px 18px}.head h1{font-size:28px;font-weight:800}.head p{color:#ffffffe0}
+.back{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin-left:-6px;text-decoration:none;font-weight:600;padding-right:12px}
+.head :focus-visible{outline-color:#fff}
+.weeks{display:flex;gap:8px;overflow-x:auto;padding:12px 18px;max-width:760px;margin:auto;scrollbar-width:none}
+.weeks a{flex:none;text-decoration:none;padding:8px 14px;border:1px solid var(--line);border-radius:10px;line-height:1.25;min-height:48px}.weeks b{display:block;font-weight:600}.weeks span{font-size:14px;color:var(--mut)}
+.weeks a[aria-current]{background:var(--ca);color:var(--bg);border-color:transparent}.weeks a[aria-current] span{color:inherit}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--soft);border-radius:12px;padding:4px;margin-block:14px 4px}
+.seg button{border:0;background:none;min-height:44px;border-radius:9px;font-weight:600;color:var(--mut)}.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px #0003}
+.goal{color:var(--mut);max-width:65ch}.theme{font-size:19px;font-weight:800;margin-bottom:2px}
+.shoot h2{font-size:24px;font-weight:800;margin-block:22px 2px}.slot{padding-top:18px}.slot h3{font-size:16px;font-weight:800;padding-bottom:8px}
+.bring{margin-top:22px;background:var(--soft);border-radius:12px;padding:12px 14px}.bring h3{font-size:16px;font-weight:800}
+.bring label,.do label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;min-height:44px;cursor:pointer}
+input[type=checkbox]{appearance:none;width:24px;min-height:24px;height:24px;padding:0;flex:none;border:2px solid var(--mut);border-radius:7px;background:var(--bg) center/16px no-repeat}
+input[type=checkbox]:checked{background-color:var(--ca);border-color:var(--ca);background-image:linear-gradient(45deg,transparent 0 30%,var(--bg) 30% 42%,transparent 42%),linear-gradient(-45deg,transparent 0 48%,var(--bg) 48% 60%,transparent 60%)}
+input:checked+span{color:var(--mut);text-decoration:line-through}
+.do li{border-top:1px solid var(--line);padding:12px 0}.do b{display:block}
+details{border-top:1px solid var(--line);margin-top:26px}summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600;cursor:pointer}summary::-webkit-details-marker{display:none}summary::after{content:"";width:9px;height:9px;flex:none;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 6px 0 0}[open]>summary::after{transform:rotate(-135deg);margin-top:6px}details li{padding:0 0 10px 18px;text-indent:-14px}details li::before{content:"–";margin-right:6px}details .do li::before{content:none}
+.none{padding:26px 0;color:var(--mut)}.none a{color:var(--ca);font-weight:600}
+/* script page */
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin-top:16px}.facts dt{color:var(--mut)}.facts dd{margin:0}
+.idea{font-size:19px;line-height:1.45;margin-top:20px;max-width:60ch}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-block:18px}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:8px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-weight:600}
+.b.p{background:var(--ca);color:var(--bg);border-color:transparent}.b:active{filter:brightness(.92)}.b:disabled{opacity:.5;cursor:default}
+.st{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px;margin-top:16px}
+.sh{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px}.sh h2{font-size:23px;font-weight:800}.sh .seg{margin:0;min-width:210px}
+.beat{padding:18px 0;border-top:1px solid var(--line)}.sh+.beat{margin-top:12px}
+.beat h3{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:800;margin-bottom:8px}.beat h3 i{font-style:normal;background:var(--ca);color:var(--bg);padding:5px 10px;border-radius:7px}.beat h3 span{color:var(--mut);font-weight:400;font-variant-numeric:tabular-nums}
+.say.q{font-size:16px;font-weight:400;color:var(--mut)}.say{font-size:21px;line-height:1.42;font-weight:600;white-space:pre-line;max-width:34em}.en{color:var(--mut);margin-top:6px;max-width:60ch;white-space:pre-line}
+.how{display:grid;grid-template-columns:76px 1fr;gap:6px 12px;margin:12px 0 0;background:var(--soft);border-radius:10px;padding:12px 14px}.how dt{color:var(--mut)}.how dd{margin:0;white-space:pre-line}
+.only .how,.only .en{display:none}
+.pt{padding-top:26px}.pt h2{font-size:19px;font-weight:800;margin-bottom:6px}.pt p{white-space:pre-line;max-width:65ch;overflow-wrap:anywhere}.pt .b{margin-top:12px}.pt li+li{margin-top:6px}
+.rec{display:grid;gap:14px;margin-top:10px}.rec label{display:grid;gap:6px;font-weight:600}.rec textarea{min-height:96px;resize:vertical}
+.bar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);margin-top:34px}
+.bar .in{display:grid;grid-template-columns:52px 1fr 52px;gap:10px;padding-block:10px calc(10px + env(safe-area-inset-bottom,0px))}.bar .b{padding:0;text-decoration:none}.bar a[aria-disabled]{visibility:hidden}
+aside{display:none}.end{height:40px}
+@media(min-width:980px){.two{display:grid;grid-template-columns:380px minmax(0,1fr);max-width:1180px;margin:auto}.two aside{display:block;border-right:1px solid var(--line);padding-top:10px;max-height:100vh;overflow-y:auto;position:sticky;top:0}.two aside [aria-current]{background:var(--soft)}
+.bands{display:grid;grid-template-columns:repeat(3,1fr)}.band .in{min-height:240px;grid-template-columns:1fr;align-content:space-between;padding-inline:26px}.band .n{text-align:left}.band h2{font-size:28px}}
+/* teleprompter */
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#000;color:#fff}
+dialog[open]{display:grid;grid-template-rows:1fr auto}#roll{overflow-y:auto;padding:14vh max(22px,calc(50vw - 400px)) 60vh;font-size:var(--z,34px);line-height:1.38;font-weight:600}
+#roll p{white-space:pre-line;margin-bottom:.9em}#roll small{display:block;font-size:16px;color:#9fb0bd;font-weight:400}
+.tp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:#161616}.tp button{min-height:52px;border:0;border-radius:10px;background:#2c2c2c;color:#fff;font-weight:600}.tp button:focus-visible{outline-color:#fff}
+#go[aria-pressed=true]{background:#fff;color:#000}
+@media(prefers-reduced-motion:no-preference){.band,.b{transition:filter .15s}}
+/* target, to-do, calendar, dates, views */
+.kpi{display:flex;gap:4px;margin:14px 0 8px}.kpi i{flex:1;height:14px;border-radius:4px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}.kpi i.on{background:var(--ca);box-shadow:none}
+.shoot h2 small{font-size:16px;font-weight:600;color:var(--mut)}.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:14px}
+.slot h3+p{color:var(--mut);margin:-4px 0 8px}.spare{margin-top:30px;padding-top:4px;border-top:2px solid var(--line)}.spare h2{font-size:21px;font-weight:800;margin-top:14px}
+.row.no strong{color:var(--mut);text-decoration:line-through}.row .m .w{color:var(--warnink);background:var(--warn);border-radius:5px;padding:0 6px}
+.todo{margin-top:22px}.todo h2{font-size:21px;font-weight:800;margin-bottom:8px}.more{border:0;background:none;min-height:48px;padding:0;font-weight:600;text-decoration:underline}
+.sec .seg{margin:0 0 14px}.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.cal span{font-size:14px;color:var(--mut);text-align:center;padding-bottom:2px}
+.cal button{min-height:62px;padding:6px 2px;border:1px solid var(--line);border-radius:9px;background:var(--bg);display:grid;align-content:space-between;justify-items:center;font-variant-numeric:tabular-nums}.cal button.t{border:2px solid var(--ink);font-weight:800}.cal button.o{color:var(--mut)}
+.dots{display:flex;gap:3px;min-height:11px}.dots i{width:11px;height:11px;border-radius:3px;border:2px solid var(--ca)}.dots i.on{background:var(--ca)}.key{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px;font-size:14px}.key .dots{display:inline-flex;margin-right:6px;vertical-align:-1px}
+.when{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;background:var(--soft);border-radius:12px;padding:14px}.when label{display:grid;gap:4px;font-weight:600}.when>.wide{grid-column:1/-1}.lnk{border:0;background:none;padding:0 4px;min-height:44px;margin:-10px 0 -10px 4px;font-weight:600;color:var(--ca);text-decoration:underline}
+.st{grid-template-columns:auto 1fr auto}.st .b{min-height:48px}.pbox{margin-top:16px;background:var(--warn);color:var(--warnink);border-radius:10px;padding:12px 14px}.pbox label{display:grid;gap:6px;font-weight:600}.pbox input{color:var(--ink)}
+.beat textarea{font-size:19px;line-height:1.42;font-weight:600;min-height:96px;resize:vertical;field-sizing:content}.beat h3 em{font-style:normal;font-weight:600;color:var(--ca)}
+.rank li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 0}.rank a{font-weight:600;text-decoration:none}.rank b{font-variant-numeric:tabular-nums}.rank i{grid-column:1/-1;height:10px;border-radius:3px;background:var(--ca)}
+.fill{display:grid;grid-template-columns:1fr 130px;gap:6px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.fill span{display:block;color:var(--mut);font-size:14px}.co2{font-size:19px;font-weight:800;margin-top:26px}
+.b[href]{text-decoration:none}.bar .b.p{padding:4px 10px;line-height:1.2;text-align:center}
+</style></head><body>
+<script>
+/* Standalone part: unlocks the content with a code, keeps the user's ticks on this phone, works offline.
+   It gives the page the same small "db" it uses elsewhere, so the app itself is one file. */
+(()=>{
+const SALT='cd1cce3715f00acdd4f02862ed5efbb7',ITER=310000,LIVE='https://raw.githubusercontent.com/mnm1122000/content-hub/content/data.bin',ST=['Belum mula','Skrip lulus','Dah shoot','Dah edit','Video lulus','Dah post'];
+const get=k=>{try{return localStorage.getItem(k)}catch{return null}},put=(k,v)=>localStorage.setItem(k,v),drop=k=>{try{localStorage.removeItem(k)}catch{}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+/* accepts the code with or without dashes, or the whole link; O reads as 0, I and L as 1 */
+const clean=s=>{s=String(s||'');const m=s.match(/[#&]k=([^&\s]+)/);return (m?m[1]:s).toUpperCase().replace(/O/g,'0').replace(/[IL]/g,'1').replace(/[^0-9A-Z]/g,'')};
+const pretty=c=>c.replace(/(.{4})(?=.)/g,'$1-');
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),phone=ios||/Android/.test(navigator.userAgent);
+const installed=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+/* iPhone opens a home-screen app at the address it was added from, so there the manifest is left out and the code stays in the address */
+if(!ios){const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.append(l)}
+let prompt=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt=e;const b=document.getElementById('g-install');if(b)b.hidden=false});
+const S={clients:{},posts:{},shoots:{},weeks:{},status:{}},subs={};let sig='',at='',key=null;
+try{S.status=JSON.parse(get('hub-status')||'{}')}catch{}
+const snap=k=>({docs:Object.entries(S[k]).map(([id,d])=>({id,exists:true,data:()=>d})),metadata:{fromCache:false}}),fire=k=>(subs[k]||[]).forEach(f=>f(snap(k)));
+const bytes=h=>Uint8Array.from(h.match(/../g),x=>parseInt(x,16));
+const derive=async code=>crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:bytes(SALT),iterations:ITER},await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['decrypt']);
+/* reads the locked content (the live copy, else the one that came with the site); true when it is newer than what is on screen */
+async function load(k=key){
+ let r;try{r=await fetch(LIVE,{cache:'no-cache',signal:AbortSignal.timeout?.(20000)});if(!r.ok)throw 0}catch{r=await fetch('data.bin',{cache:'no-cache'});if(!r.ok)throw Error('net')}
+ const b=new Uint8Array(await r.arrayBuffer()),s=[...b.slice(0,12)].join();if(k===key&&s===sig)return false;
+ let t;try{t=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12))}catch{throw Error('code')}
+ const d=JSON.parse(new TextDecoder().decode(t));if(k===key&&at&&d.at<=at)return false;sig=s;at=d.at;for(const n of ['clients','posts','shoots','weeks'])S[n]=d[n]||{};return true}
+const refresh=()=>key&&load().then(n=>{if(n)['clients','posts','shoots','weeks'].forEach(fire)}).catch(()=>{});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});setInterval(refresh,6e5);
+/* the lock screen and the "add to home screen" screen */
+const gate=html=>{let g=document.getElementById('gate');if(!g){g=document.createElement('div');g.id='gate';document.body.append(g)}g.innerHTML='<div class="g-top"><i></i><i></i><i></i></div><div class="in">'+html+'</div>';document.documentElement.classList.add('g-on');return g},shut=()=>{document.getElementById('gate')?.remove();document.documentElement.classList.remove('g-on')};
+const WHY={code:'Kod salah. Semak semula setiap huruf dan nombor.',net:'Tak dapat ambil content. Kali pertama perlukan internet.'};
+const ask=(msg='',val='')=>new Promise(done=>{
+ const g=gate('<h1>Content hub</h1><p>Masukkan kod anda. Sekali sahaja, lepas itu phone ini akan ingat.</p><form id="g-f"><label for="g-c">Kod 16 aksara, atau tampal link penuh</label><input id="g-c" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" value="'+esc(val)+'"><p id="g-e" role="alert">'+esc(msg)+'</p><button class="b p" id="g-go">Buka</button></form>'),i=g.querySelector('#g-c'),e=g.querySelector('#g-e'),b=g.querySelector('#g-go');
+ i.addEventListener('input',()=>e.textContent='');
+ g.querySelector('form').addEventListener('submit',async ev=>{ev.preventDefault();const c=clean(i.value);if(c.length!==16){e.textContent='Kod ada 16 aksara. Anda baru taip '+c.length+'.';i.focus();return}b.disabled=true;b.textContent='Membuka…';const w=await open(c);if(w){e.textContent=WHY[w]||WHY.net;b.disabled=false;b.textContent='Buka';i.focus()}else done()})});
+async function open(c){try{const k=await derive(c);await load(k);key=k;try{put('hub-code',c)}catch{}return ''}catch(e){return e.message==='code'?'code':'net'}}
+const guide=()=>new Promise(done=>{
+ if(ios&&!location.hash.includes('k='))history.replaceState(null,'','#k='+get('hub-code'));
+ const steps=ios?['Tekan butang Kongsi dalam Safari (kotak dengan anak panah ke atas).','Pilih "Add to Home Screen" atau "Tambah ke Skrin Utama", kemudian "Add".','Buka Content hub dari ikon baru itu, bukan dari Safari.']:['Tekan butang Pasang di bawah. Kalau tiada, buka menu browser dan pilih "Add to Home screen".','Buka Content hub dari ikon baru itu.'];
+ const g=gate('<h1>Letak di skrin utama</h1><p>Supaya ia jadi app sendiri, dan boleh dibuka tanpa internet.</p><ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol><p class="g-m">Kalau app minta kod, ini kodnya:</p><p class="g-k">'+esc(pretty(get('hub-code')||''))+'</p><button class="b p" id="g-install"'+(prompt?'':' hidden')+'>Pasang</button><button class="b" id="g-skip">Guna dalam browser dulu</button>');
+ g.querySelector('#g-install').onclick=()=>{prompt?.prompt();prompt=null};g.querySelector('#g-skip').onclick=()=>{history.replaceState(null,'',location.pathname);try{put('hub-seen','1')}catch{}shut();done()}});
+const start=(async()=>{
+ await new Promise(r=>document.readyState==='loading'?addEventListener('DOMContentLoaded',r):r());
+ const link=/[#&]k=/.test(location.hash)?clean(location.hash):'',kept=get('hub-code')||'';let code=link||kept,why='';
+ if(code)why=await open(code);if(why&&link&&kept&&kept!==link)why=await open(kept);
+ if(!code||why)await ask(why?WHY[why]:'',why==='net'?pretty(code):'');
+ if(link&&(installed||!phone))history.replaceState(null,'',location.pathname);
+ if(phone&&!installed&&(link||!get('hub-seen')))await guide();else shut();
+ navigator.storage?.persist?.().catch(()=>{});navigator.serviceWorker?.register('sw.js').catch(()=>{})})();
+/* the same calls the app makes on its other database */
+self.claude={use:async()=>{await start;return {collection:k=>({limit(){return this},onSnapshot(f){(subs[k]??=[]).push(f);setTimeout(()=>f(snap(k)),0)}}),doc:p=>({set:async d=>{const id=p.slice(p.indexOf('/')+1);S.status[id]=structuredClone(d);put('hub-status',JSON.stringify(S.status));fire('status')}})}}};
+/* records: a readable report and a backup in one text */
+const b64=s=>{let o='';for(const c of new TextEncoder().encode(s))o+=String.fromCharCode(c);return btoa(o)},un=s=>new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt()));
+const report=()=>{const L=[];for(const [c,k] of Object.entries(S.clients).sort((a,b)=>(a[1].ord||9)-(b[1].ord||9))){const l=Object.entries(S.status).filter(([i,x])=>S.posts[i]?.client===c).map(([i,x])=>{const p=S.posts[i],m=[x.skip?'Tak jadi':ST[+x.s||0]];if(x.date)m.push('post '+x.date+' '+(x.time||''));if(x.views)m.push('views '+x.views);if(x.permit)m.push('kelulusan '+x.permit);if(x.edits)m.push(Object.keys(x.edits).length+' ayat diubah');if(x.note)m.push('nota: '+x.note);return '- '+p.code+' '+p.title+': '+m.join(', ')});if(l.length)L.push(k.name+'\n'+l.join('\n'))}
+ return 'Rekod Content hub\n\n'+(L.join('\n\n')||'Belum ada rekod.')+'\n\nKod sandaran (jangan ubah):\nHUB1:'+b64(JSON.stringify(S.status))};
+const copy=async(b,t,ok)=>{const old=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent=ok}catch{b.textContent='Tak dapat copy'}setTimeout(()=>b.textContent=old,2000)};
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-hub]');if(!b)return;const a=b.dataset.hub;
+ if(a==='report')copy(b,report(),'Dah copy');
+ if(a==='link')copy(b,location.origin+location.pathname+'#k='+pretty(get('hub-code')||''),'Dah copy');
+ if(a==='guide')guide();
+ if(a==='restore'){const t=document.getElementById('h-paste'),m=t.value.match(/HUB1:([A-Za-z0-9+/=\s]+)/),o=document.getElementById('h-out');let d;try{d=JSON.parse(un(m[1].replace(/\s/g,'')))}catch{o.textContent='Teks itu tiada kod sandaran. Tampal semua teks yang anda copy tadi.';return}
+  let n=0;for(const [i,x] of Object.entries(d))if(!S.status[i]||(x.at||'')>(S.status[i].at||'')){S.status[i]=x;n++}
+  try{put('hub-status',JSON.stringify(S.status))}catch{o.textContent='Tak dapat simpan dalam phone ini.';return}t.value='';fire('status');document.getElementById('h-out').textContent=n?n+' rekod dimasukkan.':'Semua rekod itu dah ada di sini.'}});
+self.HUB={view:()=>{const n=Object.keys(S.status).length,d=at?new Date(at):null;
+ return '<header class="in top"><a class="back" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Semua company</a></header><div class="in"><h1 style="font-size:28px;font-weight:800">Rekod anda</h1><p class="goal" style="margin-top:6px">Tick, nota, views dan ayat yang anda ubah disimpan dalam phone ini sahaja. Sekarang ada '+n+' rekod.</p>'
+ +'<section class="pt"><h2>Hantar kepada Claude</h2><p>Copy, kemudian tampal dalam chat. Claude akan tahu apa yang dah siap dan video mana yang menang.</p><button class="b" data-hub="report">Copy rekod</button></section>'
+ +'<section class="pt"><h2>Pindah dari phone lain</h2><p>Tekan "Copy rekod" pada phone lama, kemudian tampal di sini.</p><textarea id="h-paste" aria-label="Tampal rekod" placeholder="Tampal di sini" style="margin-top:10px;min-height:88px"></textarea><button class="b" data-hub="restore">Masukkan rekod</button><p id="h-out" role="status" class="goal" style="margin-top:8px"></p></section>'
+ +'<section class="pt"><h2>App ini</h2><p>'+(d?'Content dikemas kini '+d.toLocaleString('ms-MY',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+'.':'')+' App semak content baru setiap kali dibuka.</p><button class="b" data-hub="link">Copy link app dan kod</button>'+(phone&&!installed?' <button class="b" data-hub="guide">Letak di skrin utama</button>':'')+'</section></div><div class="end"></div>'}};
+})();
+</script>
+<div id="msg" role="status"></div>
+<div id="app"><div class="in none">Membuka content anda…</div></div>
+<dialog id="tele" aria-label="Baca skrip"><div id="roll" tabindex="0"></div><div class="tp"><button id="sm">Huruf kecil</button><button id="lg">Huruf besar</button><button id="x">Tutup</button><button id="slow">Perlahan</button><button id="fast">Laju</button><button id="go" aria-pressed="false">Mula</button></div></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),app=$('app'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const DAY=['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'],MON=['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'],MONTH=['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
+const dt=s=>new Date(s+'T12:00'),iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const plus=(s,n)=>{const d=dt(s);d.setDate(d.getDate()+n);return iso(d)},monday=s=>plus(s,-((dt(s).getDay()+6)%7)),today=()=>iso(new Date());
+const sd=s=>dt(s).getDate()+' '+MON[dt(s).getMonth()],ld=s=>DAY[dt(s).getDay()]+' '+sd(s);
+const rng=(w,n=6)=>{const e=plus(w,n);return dt(w).getMonth()===dt(e).getMonth()?dt(w).getDate()+'–'+sd(e):sd(w)+' – '+sd(e)};
+const clock=t=>{const [h,m]=String(t||'').split(':');if(!m)return '';return (h%12||12)+':'+m+(h<12?' pagi':h<14?' tengah hari':h<19?' petang':' malam')};
+const ST=['Belum mula','Skrip lulus','Dah shoot','Dah edit','Video lulus','Dah post'],ST2=['Belum mula','Teks lulus','','Dah design','Design lulus','Dah post'];
+const steps=p=>p.type==='Reel'?ST:ST2,P={back:'M15 5l-7 7 7 7',next:'M9 5l7 7-7 7',find:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l4.5 4.5',text:'M4 6h16M4 12h16M4 18h10',copy:'M9 9h11v11H9zM5 15H4V4h11v1',ok:'M5 12.5l4.5 4.5L19 7.5',pen:'M4 20l1-4L16 5l3 3L8 19z',top:'M5 20V11M12 20V4M19 20v-6'};
+const ic=n=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+P[n]+'"/></svg>';
+const DB={clients:{},posts:{},shoots:{},weeks:{},status:{}},seen={},ui={seg:{},q:'',view:'minggu'};let live=false,db=null,last='',memo=null;
+const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
+ui.only=store('hub-only')==='1';
+const col=c=>{const h=DB.clients[c]?.color;return /^#[0-9a-f]{6}$/i.test(h||'')?h:'#333333'},sty=c=>'style="--c:'+col(c)+'"';
+const clients=()=>Object.entries(DB.clients).sort((a,b)=>(a[1].ord||9)-(b[1].ord||9)),short=c=>DB.clients[c]?.short||c,kpi=c=>+DB.clients[c]?.kpi||7;
+const byDate=(a,b)=>((a.date||'9')+(a.time||'')).localeCompare((b.date||'9')+(b.time||''))||a.id.localeCompare(b.id);
+const stat=id=>DB.status[id]||{},swk=s=>s.week||monday(s.date);
+/* a post as the user sees it: their own posting date wins over the plan; wk = Monday of the week it is filmed */
+const posts=c=>{memo??=Object.entries(DB.posts).map(([id,d])=>{const x=stat(id),s=DB.shoots[d.shoot];return {...d,id,date:x.date||d.date||'',time:x.time||d.time||'',plan:d.date||'',ptime:d.time||'',wk:d.week||(s?swk(s):''),skip:!!x.skip,beats:(d.beats||[]).map((b,i)=>{const e=x.edits?.[i];return e&&e.from===b.say?{...b,say:e.to,was:b.say}:b})}}).sort(byDate);return c?memo.filter(p=>p.client===c):memo};
+const post=id=>posts().find(p=>p.id===id),step=p=>Math.min(5,Math.max(0,+stat(p.id).s||0));
+const lists=(c,w)=>Object.entries(DB.shoots).map(([id,d])=>({...d,id})).filter(s=>s.client===c&&swk(s)===w);
+const vids=(c,w)=>posts(c).filter(p=>p.type==='Reel'&&p.wk===w),must=(c,w)=>vids(c,w).filter(p=>!p.spare&&!p.skip),spare=(c,w)=>vids(c,w).filter(p=>p.spare&&!p.skip);
+const done=(c,w)=>vids(c,w).filter(p=>!p.skip&&step(p)>1).length,plan=(c,w)=>Math.max(must(c,w).filter(p=>!p.old).length,...lists(c,w).map(s=>+s.n||0));
+const locked=p=>p.permit&&!stat(p.id).permit;
+const len=p=>p.type==='Reel'?(p.len?p.len+' saat':''):p.type==='Carousel'?p.beats.length+' slaid':p.type;
+const tag=p=>{const s=step(p);return p.skip?'<span class="tag">Tak jadi</span>':'<span class="tag '+(s===5?'z':s?'a':'')+'">'+steps(p)[s]+'</span>'};
+const weeksOf=c=>{const s=new Set(Object.values(DB.weeks).filter(w=>w.client===c).map(w=>w.week));posts(c).forEach(p=>{if(p.wk)s.add(p.wk);if(p.date)s.add(monday(p.date))});Object.values(DB.shoots).filter(x=>x.client===c).forEach(x=>s.add(swk(x)));return [...s].sort()};
+const wk=(c,w)=>DB.weeks[c+'-'+w]||{},wname=(c,w)=>wk(c,w).name||'Minggu '+Math.ceil(dt(w).getDate()/7);
+/* the week to film now: this week until Friday, the weekend too while videos are still missing */
+const nowWeek=c=>{const t=today(),l=weeksOf(c),f=l.filter(w=>plan(c,w));return f.find(w=>plus(w,4)>=t||(plus(w,6)>=t&&done(c,w)<Math.min(kpi(c),plan(c,w))))||l.find(w=>plus(w,6)>=t)||l.at(-1)};
+/* posting slots left empty by a video that fell through */
+const slots=c=>{const all=posts(c),t=today();return all.filter(p=>p.skip&&p.date>=t&&!all.some(q=>!q.skip&&q.type==='Reel'&&q.date===p.date))};
+const hash=s=>{let h=5381;for(const c of s)h=(h*33^c.codePointAt())>>>0;return 'k'+h.toString(36)};
+const row=(p,o={})=>{const early=o.by&&p.date&&p.date<=o.by,when=p.date?ld(p.date)+', '+clock(p.time):'';return '<a class="row'+(p.skip?' no':'')+'" href="#'+p.id+'" '+(o.cur===p.id?'aria-current="true" ':'')+sty(p.client)+'><strong>'+esc(p.title)+'</strong>'+tag(p)+(o.short?'':'<span class="i">'+esc(p.idea)+'</span>')+'<span class="m"><b>'+esc(o.co?short(p.client):p.code)+'</b>'+'<span>'+esc(len(p))+'</span>'+(o.when===2?'<span>'+clock(p.time)+'</span>':o.when?'<span>'+(when||'Belum ada tarikh post')+'</span>':'')+(o.by&&!p.skip?early?'<span class="w">Shoot dulu, keluar '+ld(p.date)+'</span>':p.date?'<span>Keluar '+ld(p.date)+'</span>':'':'')+(p.must?'<span class="w">Semak dulu</span>':'')+(locked(p)&&!p.skip?'<span class="w">Perlu kelulusan</span>':'')+'</span></a>'};
+/* what needs doing now, worked out from the dates and ticks */
+function todo(){
+ const t=today(),out=[],add=(u,c,h,x,m,seg)=>out.push({u,c,h,x,m,seg});
+ for(const [c,k] of clients()){
+  const L=posts(c).filter(p=>!p.skip),w=nowWeek(c),late=L.filter(p=>p.date&&p.date<t&&step(p)<5);
+  if(late.length>2)add(0,c,c+'-'+monday(late[0].date),late.length+' post dah lepas tarikh','Mula dari '+ld(late[0].date),'post');else late.forEach(p=>add(0,c,p.id,'Lewat: '+p.title,'Patut keluar '+ld(p.date)));
+  L.filter(p=>p.date===t&&step(p)<5).forEach(p=>add(1,c,p.id,'Post hari ini: '+p.title,clock(p.time)+(locked(p)?', belum ada kelulusan':step(p)<3?', belum edit':'')));
+  L.filter(p=>p.date===plus(t,1)&&step(p)<3).forEach(p=>add(2,c,p.id,'Edit untuk esok: '+p.title,clock(p.time)));
+  if(w&&monday(t)===w&&dt(t).getDay()%6!==1&&plan(c,w)){const d=kpi(c)-done(c,w);if(d>0&&dt(t).getDay()!==2)add(3,c,c+'-'+w,'Tinggal '+d+' video nak shoot','Sebelum '+ld(plus(w,4)),'shoot')}
+  L.filter(p=>locked(p)&&step(p)<5&&p.permit.by<=plus(t,10)&&(p.date||step(p)>1)).forEach(p=>add(3,c,p.id,'Mohon kelulusan: '+p.title,(p.permit.by<t?'Dah lepas ':'Paling lewat ')+ld(p.permit.by)));
+  if(w&&w<=plus(t,14)){const n=must(c,w).filter(p=>step(p)<1).length;if(n)add(4,c,c+'-'+w,n+' skrip belum lulus','Minggu '+rng(w,4)+', hantar kepada '+k.approver,'shoot')}
+  const free=L.filter(p=>p.spare&&!p.date&&step(p)>1).length;if(free)add(5,c,c+'-'+(w||''),free+' simpanan dah shoot, belum ada tarikh post','Pilih slot kosong atau tarikh','post')}
+ const v=noViews().length;if(v)add(6,'','views','Isi views untuk '+v+' video','Dah 7 hari selepas post');
+ return out.sort((a,b)=>a.u-b.u)}
+const noViews=()=>posts().filter(p=>step(p)===5&&p.type==='Reel'&&p.date&&plus(p.date,7)<=today()&&!stat(p.id).views);
+/* views */
+function home(){
+ const bands=clients().map(([c,k])=>{const w=nowWeek(c),n=w?plan(c,w):0,s=w?spare(c,w).length:0;
+  return '<a class="band" href="#'+c+'" '+sty(c)+'><div class="in"><div><h2>'+esc(k.short)+'</h2><p>'+esc(k.what)+'</p><b>'+(n?(w<=today()?'Minggu ini: ':'Minggu '+rng(w,4)+': ')+n+' video'+(s?', '+s+' simpanan':''):'Tiada video nak shoot')+'</b></div><div class="n"><strong>'+(w?done(c,w):0)+'/'+kpi(c)+'</strong><span>dah shoot</span></div></div></a>'}).join('');
+ const T=todo(),n=ui.all?T.length:4;
+ return '<header class="in top"><h1>Content hub</h1><p>'+ld(today())+'</p></header><div class="bands">'+bands+'</div><div class="in">'
+ +(T.length?'<section class="todo"><h2>Perlu buat</h2>'+T.slice(0,n).map(x=>'<a class="row" href="#'+x.h+'" '+(x.seg?'data-tab="'+x.seg+'" ':'')+(x.c?sty(x.c):'')+'><strong>'+esc(x.x)+'</strong><span class="m">'+(x.c?'<b>'+esc(short(x.c))+'</b>':'')+'<span>'+esc(x.m)+'</span></span></a>').join('')+(T.length>n?'<button class="more" data-all="1">Tunjuk '+(T.length-n)+' lagi</button>':'')+'</section>':'')
+ +'<label class="find" style="display:block">'+ic('find')+'<input id="q" type="search" placeholder="Cari video, contoh: hutang" aria-label="Cari video" value="'+esc(ui.q)+'"></label><div id="res">'+results()+'</div><a class="b" style="margin-top:26px;width:100%" href="#views">'+ic('top')+'Views dan video terbaik</a>'+(self.HUB?'<a class="b" style="margin-top:10px;width:100%" href="#rekod">Rekod anda dan app ini</a>':'')+'</div><div class="end"></div>'}
+const start=()=>ui.wk||(()=>{const t=today(),f=posts().find(p=>p.date>=t);const a=clients().map(([c])=>nowWeek(c)).filter(Boolean).sort()[0];return [f&&monday(f.date),a].filter(Boolean).sort()[0]||monday(t)})();
+function results(){
+ const q=ui.q.trim().toLowerCase();if(q){const l=posts().filter(p=>[p.title,p.idea,p.who,p.code,p.series,p.cover,short(p.client)].join(' ').toLowerCase().includes(q));return '<section class="sec"><h2>'+l.length+' video dijumpai</h2>'+l.map(p=>row(p,{co:1,when:1})).join('')+'</section>'}
+ const t=today(),bt=(v,x)=>'<button id="v-'+v+'" data-view="'+v+'" aria-pressed="'+(ui.view===v)+'">'+x+'</button>',nav=(k,a,b)=>'<div class="act" style="margin-block:0 4px"><button class="b" id="n-back" data-'+k+'="'+a+'">'+ic('back')+'Sebelum</button><button class="b" id="n-next" data-'+k+'="'+b+'">Seterusnya'+ic('next')+'</button></div>',from=start();
+ const top='<div class="seg">'+bt('minggu','Minggu')+bt('bulan','Bulan')+'</div>';
+ if(ui.view==='bulan'){
+  const m=ui.mon||plus(from,3).slice(0,7),f=m+'-01',g=monday(f),y=+m.slice(0,4),i=+m.slice(5)-1,mv=n=>{const d=new Date(y,i+n,1,12);return iso(d).slice(0,7)},rows=Math.ceil((dt(plus(iso(new Date(y,i+1,1,12)),-1)).getDate()+(dt(f).getDay()+6)%7)/7);
+  return '<section class="sec">'+top+'<h2>'+MONTH[i]+' '+y+'</h2>'+nav('mon',mv(-1),mv(1))+'<div class="cal" style="margin-top:14px">'+['Isn','Sel','Rab','Kha','Jum','Sab','Ahd'].map(d=>'<span>'+d+'</span>').join('')+[...Array(rows*7)].map((_,n)=>{const d=plus(g,n),l=posts().filter(p=>p.date===d&&!p.skip);return '<button data-day="'+d+'" class="'+(d===t?'t ':'')+(d.slice(0,7)!==m?'o':'')+'" aria-label="'+ld(d)+', '+l.length+' post"><b style="font-weight:inherit">'+dt(d).getDate()+'</b><span class="dots">'+l.slice(0,4).map(p=>'<i '+sty(p.client)+' class="'+(step(p)===5?'on':'')+'"></i>').join('')+'</span></button>'}).join('')+'</div><p class="key">'+clients().map(([c,k])=>'<span '+sty(c)+'><span class="dots"><i></i></span>'+esc(k.short)+'</span>').join('')+'<span>Kotak penuh: dah post</span></p></section>'}
+ const td=clients().filter(([c])=>plan(c,from)).map(([c])=>'<a class="row" href="#'+c+'-'+from+'" data-tab="shoot" '+sty(c)+'><strong>'+esc(short(c))+'</strong><span class="tag a">'+done(c,from)+' dari '+plan(c,from)+' video</span></a>').join('');
+ const body=[...Array(7)].map((_,i)=>plus(from,i)).map(d=>{const p=posts().filter(x=>x.date===d&&!x.skip);return p.length?'<div class="day" id="d-'+d+'"><h3>'+ld(d)+(d===t?', hari ini':'')+'</h3>'+p.map(x=>row(x,{co:1,short:1,when:2})).join('')+'</div>':''}).join('');
+ return '<section class="sec">'+top+'<h2>Minggu '+rng(from)+'</h2>'+nav('wk',plus(from,-7),plus(from,7))+(td?'<div class="day"><h3>Nak shoot, siap paling lewat '+ld(plus(from,4))+'</h3>'+td+'</div>':'')+(body||'<p class="none">Tiada post minggu ini.</p>')+'</section>'}
+const tick=(id,x)=>'<label><input type="checkbox" data-tick="'+id+'" data-k="'+hash(x)+'" '+(stat(id)[hash(x)]?'checked':'')+(live?'':' disabled')+'><span>'+esc(x)+'</span></label>';
+function shootTab(c,w,cur){
+ const L=lists(c,w),V=vids(c,w),k=kpi(c),d=done(c,w),n=plan(c,w),m=must(c,w),sp=spare(c,w),by=plus(w,4),o={cur,short:cur,by},have=m.length+sp.length,un=[...m,...sp].filter(p=>step(p)<1),film=m.filter(p=>!p.old),reuse=m.filter(p=>p.old),off=V.filter(p=>p.skip),uniq=a=>[...new Set(a.filter(Boolean))];
+ if(!n&&!V.length){const src=[...new Set(posts(c).filter(p=>p.date&&monday(p.date)===w&&p.wk&&!p.skip).map(p=>p.wk))];return '<div class="none"><p>Tiada video nak shoot minggu ini.</p>'+(src.length?'<p>Video yang keluar minggu ini dishoot dalam minggu '+src.map(x=>'<a href="#'+c+'-'+x+'">'+rng(x,4)+'</a>').join(' dan ')+'.</p>':'')+'</div>'}
+ const bring=uniq(L.flatMap(s=>s.bring||[])),notes=uniq(L.flatMap(s=>s.notes||(s.order||[]).map(g=>g.note))),soon=uniq(L.flatMap(s=>[s.note,...(s.order||[]).filter(g=>!(g.ids||[]).length).map(g=>g.what)])),id=c+'-'+w,got=bring.filter(b=>stat(id)[hash(b)]).length;
+ const word=d>=k?'Cukup '+k+'. Sasaran minggu ini dah capai.':have&&have<k?'Baru ada '+have+' skrip, kurang '+(k-have)+' untuk cukup '+k+'.':d?d+' dah shoot, tinggal '+(k-d)+' lagi untuk cukup '+k+'.':'Sasaran '+k+' video. Simpanan pun dikira.';
+ return '<section class="shoot"><h2>'+n+' video nak shoot'+(sp.length?' <small>dan '+sp.length+' simpanan</small>':'')+'</h2><p class="goal">Siap paling lewat '+ld(by)+'</p><div class="kpi" role="img" aria-label="'+d+' dari '+k+' video dah shoot">'+[...Array(Math.max(k,d))].map((_,i)=>'<i class="'+(i<d?'on':'')+'"></i>').join('')+'</div><p>'+word+'</p>'
+ +(film.length?'<div class="slot">'+film.map(p=>row(p,o)).join('')+'</div>':have?'':soon.map(t=>'<p class="none">'+esc(t)+'</p>').join(''))
+ +(reuse.length?'<div class="slot"><h3>Guna footage lama, tak perlu shoot</h3>'+reuse.map(p=>row(p,{cur,short:cur})).join('')+'</div>':'')
+ +(sp.length?'<div class="spare"><h2>Simpanan</h2>'+(cur?'':'<p class="goal">Shoot kalau sempat, atau ganti video yang tak jadi.</p>')+'<div class="slot">'+sp.map(p=>row(p,o)).join('')+'</div></div>':'')
+ +(off.length?'<div class="slot"><h3>Tak jadi</h3>'+off.map(p=>row(p,o)).join('')+'</div>':'')
+ +(cur?'':(have?'<div class="tools"><button class="b" id="copyall" data-all-copy="'+id+'">'+ic('copy')+'Copy skrip untuk '+esc(DB.clients[c].approver)+'</button>'+(un.length?'<button class="b" id="okall" data-ok="'+id+'"'+(live?'':' disabled')+'>'+ic('ok')+'Tanda '+un.length+' skrip lulus</button>':'')+'</div>':'')
+  +(bring.length||notes.length?'<details id="bring"><summary>Barang'+(notes.length?' dan nota':'')+(bring.length?', '+got+' dari '+bring.length+' dah ada':'')+'</summary>'+(bring.length?'<div class="bring" style="margin:0 0 14px">'+bring.map(b=>tick(id,b)).join('')+'</div>':'')+(notes.length?'<ul>'+notes.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'')+'</details>':''))+'</section>'}
+function postTab(c,w,cur){
+ const l=posts(c).filter(p=>p.date&&monday(p.date)===w&&!p.skip),free=slots(c).filter(p=>monday(p.date)===w),wait=posts(c).filter(p=>p.spare&&!p.skip&&!p.date&&step(p)>1);
+ const days=[...l.map(p=>({d:p.date+p.time,h:'<div class="day"><h3>'+ld(p.date)+', '+clock(p.time)+'</h3>'+row(p,{cur,short:cur})+'</div>'})),...free.map(p=>({d:p.date+p.time,h:'<div class="day"><h3>'+ld(p.date)+', '+clock(p.time)+'</h3><div class="note" style="margin:8px 0">Slot kosong, sebab "'+esc(p.title)+'" tak jadi. Buka satu video simpanan dan pilih slot ini.</div></div>'}))].sort((a,b)=>a.d.localeCompare(b.d));
+ return (days.map(x=>x.h).join('')||'<p class="none">Tiada post minggu ini.</p>')+(wait.length?'<div class="slot"><h3>Dah shoot, belum ada tarikh post</h3>'+wait.map(p=>row(p,{cur,short:cur})).join('')+'</div>':'')}
+function list(c,w,cur){
+ const id=c+'-'+w,seg=ui.seg[id]||(plan(c,w)||vids(c,w).length?'shoot':'post'),bt=(i,t)=>'<button id="t-'+i+'" data-seg="'+i+'" aria-pressed="'+(seg===i)+'">'+t+'</button>';
+ return '<div class="seg">'+bt('shoot','Video')+bt('post','Tarikh post')+'</div>'+(seg==='post'?postTab(c,w,cur):shootTab(c,w,cur))}
+const jobs=(c,w)=>{const k=wk(c,w),id=c+'-'+w,li=l=>'<ul class="do">'+l.map(t=>'<li style="padding:12px 0;text-indent:0"><b>'+esc(t.d)+'</b>'+tick(id,t.x)+'</li>').join('')+'</ul>';return k.tasks?.length||k.stories?.length?'<details id="jobs"><summary>Senarai kerja minggu ini</summary>'+(k.tasks?.length?li(k.tasks):'')+(k.stories?.length?'<h3 style="font-size:16px;margin:14px 0 8px">Stories</h3>'+li(k.stories):'')+'</details>':''};
+function company(c,w){
+ const k=DB.clients[c],i=wk(c,w);
+ return '<div '+sty(c)+'><header class="head"><div class="in"><a class="back" href="#">'+ic('back')+'Semua company</a><h1>'+esc(k.name)+'</h1><p>'+esc(k.approver)+' luluskan skrip dan video</p></div></header><nav class="weeks" aria-label="Minggu">'+weeksOf(c).map(x=>'<a href="#'+c+'-'+x+'" '+(x===w?'aria-current="true"':'')+'><b>'+esc(wname(c,x))+'</b><span>'+rng(x)+'</span></a>').join('')+'</nav><div class="in">'+(i.theme?'<p class="theme">'+esc(i.theme)+'</p>':'')+(i.goal?'<p class="goal">'+esc(i.goal)+'</p>':'')+list(c,w)+jobs(c,w)+(k.rules?.length?'<details id="rules"><summary>Peraturan untuk '+esc(k.short)+'</summary><ul>'+k.rules.map(r=>'<li>'+esc(r)+'</li>').join('')+'</ul></details>':'')+'</div><div class="end"></div></div>'}
+/* the videos before and after this one, as in the week's list: posting order, spares last */
+const order=p=>{if(p.type!=='Reel'||!p.wk)return posts(p.client).filter(x=>x.date&&p.date&&monday(x.date)===monday(p.date)).map(x=>x.id);const v=vids(p.client,p.wk).filter(x=>!x.skip||x.id===p.id);return [...v.filter(x=>!x.spare),...v.filter(x=>x.spare)].map(x=>x.id)};
+const nextStep=p=>{const s=step(p);return s>=5?null:s===1&&(p.type!=='Reel'||p.old)?3:s+1};
+function whenBox(p){
+ const f=slots(p.client).filter(x=>x.id!==p.id),x=stat(p.id),clash=p.date&&posts(p.client).find(q=>q.id!==p.id&&!q.skip&&q.type===p.type&&q.date===p.date),off=live?'':' disabled';
+ return '<div class="when">'+(p.date?'':'<p class="wide">Video simpanan ini belum ada tarikh post. Pilih bila dah shoot.</p>')+(f.length?'<label class="wide">Ambil slot kosong<select id="slot" data-p="'+p.id+'"'+off+'><option value="">Pilih slot</option>'+f.map(s=>'<option value="'+s.date+' '+s.time+'">'+ld(s.date)+', '+clock(s.time)+'</option>').join('')+'</select></label>':'')+'<label>Tarikh post<input type="date" id="pd" data-p="'+p.id+'" value="'+esc(p.date)+'"'+off+'></label><label>Masa<input type="time" id="pt" data-p="'+p.id+'" value="'+esc(p.time||'20:00')+'"'+off+'></label>'+(clash?'<p class="wide">Hari itu dah ada "'+esc(clash.title)+'".</p>':'')+(x.date||x.time?'<button class="b wide" data-undate="'+p.id+'"'+off+'>'+(p.plan?'Balik ke tarikh asal, '+ld(p.plan):'Buang tarikh')+'</button>':'')+'</div>'}
+function script(p){
+ const c=p.client,s=step(p),L=steps(p),n=nextStep(p),o=order(p),at=o.indexOf(p.id),w=p.wk||(p.date?monday(p.date):nowWeek(c)),x=stat(p.id),reel=p.type==='Reel',off=live?'':' disabled',lock=locked(p),ed=ui.edit===p.id;
+ const f=(a,b)=>b?'<dt>'+a+'</dt><dd>'+esc(b)+'</dd>':'',sec=(a,b,e='')=>b?'<section class="pt"><h2>'+a+'</h2><p>'+esc(b)+'</p>'+e+'</section>':'';
+ const togo=o.slice(at+1).concat(o.slice(0,Math.max(0,at))).map(post).find(q=>q&&q.type==='Reel'&&!q.skip&&step(q)<2),jump=ui.just===p.id&&s===2&&togo;
+ const act=p.skip?'<button class="b p" id="main" data-skip="'+p.id+'"'+off+'>Guna semula video ini</button>':jump?'<a class="b p" id="main" href="#'+togo.id+'">Seterusnya: '+esc(togo.title)+'</a>':'<button class="b '+(n?'p':'')+'" id="main" data-next="'+p.id+'"'+(n&&live&&!(n===5&&lock)?'':' disabled')+'>'+(n===5&&lock?'Perlu nombor kelulusan':n?'Tanda '+L[n].toLowerCase():'Dah post')+'</button>';
+ const alt=p.skip?spare(c,p.wk).filter(q=>!q.date):[];
+ return '<div '+sty(c)+'><header class="head"><div class="in"><a class="back" href="#'+c+'-'+w+'">'+ic('back')+esc(short(c))+', '+esc(wname(c,w))+'</a><h1>'+esc(p.title)+'</h1><p>'+esc(p.code)+', '+esc(p.type)+(p.spare?' simpanan':'')+(len(p)&&len(p)!==p.type?', '+esc(len(p)):'')+'</p></div></header><div class="two"><aside><div class="in">'+list(c,w,p.id)+'</div></aside><article class="in" style="width:100%">'
+ +'<p class="idea">'+esc(p.idea)+'</p><dl class="facts">'+f('Siapa',p.permit?p.who:'')+f('Tempat',p.place)+f('Barang',p.props)+(p.wk?f('Shoot','Minggu '+rng(p.wk,4)+(p.early||(p.date&&p.date<=plus(p.wk,4))?', kena siap sebelum tarikh post':'')):'')+(p.date?'<dt>Post</dt><dd>'+ld(p.date)+', '+clock(p.time)+'<button class="lnk" id="chg" data-when="'+p.id+'" aria-expanded="'+(ui.when===p.id)+'">'+(ui.when===p.id?'Tutup':'Tukar')+'</button></dd>':'')+f('Berita',p.early)+'</dl>'
+ +(!p.skip&&(ui.when===p.id||!p.date)?whenBox(p):'')
+ +(p.skip?'<div class="note" style="margin-top:16px"><b>Video ini ditanda tak jadi</b>'+(p.date?'Slot post '+ld(p.date)+' kosong. ':'')+(alt.length?'Pilih satu simpanan untuk ganti:':'Tiada simpanan lagi untuk minggu ini.')+'</div>'+alt.map(q=>row(q,{})).join(''):'<div class="st"><label for="s">Status</label><select id="s" data-p="'+p.id+'"'+off+'>'+L.map((t,i)=>t?'<option value="'+i+'"'+(i===s?' selected':'')+(i===5&&lock?' disabled':'')+'>'+t+'</option>':'').join('')+'</select>'+(s<5?'<button class="b" id="skip" data-skip="'+p.id+'"'+off+'>Tak jadi</button>':'')+'</div>')
+ +(p.permit?'<div class="pbox"><label>'+esc(p.permit.what)+'<input id="permit" data-p="'+p.id+'" value="'+esc(x.permit)+'" placeholder="Isi bila dah dapat"'+off+'></label><p style="margin-top:8px">'+(lock?'Jangan post sebelum ada nombor. Hantar permohonan paling lewat '+ld(p.permit.by)+'.':'Nombor dah ada. Letak nombor ini dalam video dan caption.')+'</p></div>':'')
+ +(p.check?.length?'<div class="note" style="margin-top:16px"><b>'+(p.must?'Semak ini sebelum shoot dan post':'Untuk disahkan oleh '+esc(DB.clients[c]?.approver))+'</b><ul>'+p.check.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div>':'')
+ +'<div class="act">'+(reel?'<button class="b p" data-read="'+p.id+'">'+ic('text')+'Baca skrip</button>':'')+'<button class="b" data-copy="script" data-id="'+p.id+'">'+ic('copy')+'Copy skrip</button></div>'
+ +'<div class="'+(ui.only&&!ed?'only':'')+'" id="beats"><div class="sh"><h2>'+(reel?'Skrip penuh':'Teks setiap slaid')+'</h2><div class="seg"><button id="o-0" data-only="0" aria-pressed="'+!ui.only+'">Penuh</button><button id="o-1" data-only="1" aria-pressed="'+ui.only+'">Dialog saja</button></div></div>'
+ +p.beats.map((b,i)=>'<div class="beat"><h3><i>'+esc(b.p)+'</i><span>'+esc(b.t)+(reel&&b.t?' saat':'')+'</span>'+(b.who?'<span>'+esc(b.who)+'</span>':'')+(b.was&&!ed?'<em>Dah diubah</em>':'')+'</h3>'+(ed?'<textarea id="line'+i+'" data-line="'+i+'" data-p="'+p.id+'" rows="'+Math.ceil(b.say.length/30+1)+'" aria-label="'+esc(b.p)+', ayat '+(i+1)+'">'+esc(b.say)+'</textarea>'+(b.was?'<button class="lnk" data-orig="'+i+'" data-p="'+p.id+'">Guna ayat asal</button>':''):'<p class="say'+(mute(b)?' q':'')+'">'+esc(b.say)+'</p>')+(b.en&&!ed?'<p class="en">'+esc(b.en)+'</p>':'')+(b.see||b.txt||b.act?'<dl class="how">'+f('Nampak',b.see)+f('Teks',b.txt)+f('Gaya',b.act)+'</dl>':'')+'</div>').join('')+'<button class="b" id="edit" data-edit="'+p.id+'"'+off+'>'+(ed?ic('ok')+'Siap ubah ayat':ic('pen')+'Ubah ayat')+'</button></div>'
+ +sec('Hook kedua untuk dicuba',p.hookB)+sec('Cover',[p.cover,p.coverPic].filter(Boolean).join('\n'))+sec('Cara edit',p.edit)+sec('Bunyi',p.sound)+sec('Stories',p.stories)
+ +sec('Caption',[p.caption,p.tags].filter(Boolean).join('\n\n'),'<button class="b" data-copy="caption" data-id="'+p.id+'">'+ic('copy')+'Copy caption</button>')+sec('Kenapa topik ini',p.why)
+ +'<section class="pt"><h2>Rekod anda</h2><div class="rec"><label>Nota masa shoot<textarea id="note" data-p="'+p.id+'"'+off+'>'+esc(x.note)+'</textarea></label>'+(reel?'<label>Views selepas 7 hari<input id="views" inputmode="decimal" data-p="'+p.id+'" value="'+esc(x.views)+'"'+off+'></label>':'')+'<p id="saved" class="goal" role="status"></p></div></section></article></div>'
+ +'<div class="bar"><div class="in"><a class="b" aria-label="Video sebelum" href="#'+(o[at-1]||'')+'" '+(at>0?'':'aria-disabled="true" tabindex="-1"')+'>'+ic('back')+'</a>'+act+'<a class="b" aria-label="Video seterusnya" href="#'+(o[at+1]||'')+'" '+(at>-1&&at<o.length-1?'':'aria-disabled="true" tabindex="-1"')+'>'+ic('next')+'</a></div></div></div>'}
+const num=v=>{const m=String(v||'').toLowerCase().replace(/[,\s]/g,'').match(/^([\d.]+)(k|m)?/);return m?Math.round(+m[1]*({k:1e3,m:1e6}[m[2]]||1))||0:0};
+function best(){
+ const need=noViews(),got=posts().filter(p=>num(stat(p.id).views)).sort((a,b)=>num(stat(b.id).views)-num(stat(a.id).views));
+ return '<header class="in top"><a class="back" href="#">'+ic('back')+'Semua company</a></header><div class="in"><h1 style="font-size:28px;font-weight:800">Views dan video terbaik</h1><p class="goal" style="margin-top:6px">Kira views tujuh hari selepas post, campur semua platform. Video yang menang jadi contoh untuk bulan depan.</p>'
+ +(need.length?'<section class="sec"><h2>Perlu diisi</h2>'+need.map(p=>'<label class="fill" '+sty(p.client)+'><div>'+esc(p.title)+'<span><b class="co">'+esc(short(p.client))+'</b>, '+ld(p.date)+'</span></div><input inputmode="decimal" id="v-'+p.id+'" data-v="'+p.id+'" value="" placeholder="Views"'+(live?'':' disabled')+'></label>').join('')+'</section>':'')
+ +clients().map(([c,k])=>{const l=got.filter(p=>p.client===c).slice(0,10),mx=l.length?num(stat(l[0].id).views):1;return '<section '+sty(c)+'><h2 class="co2">'+esc(k.short)+'</h2>'+(l.length?'<ul class="rank">'+l.map(p=>'<li><a href="#'+p.id+'">'+esc(p.title)+'</a><b>'+num(stat(p.id).views).toLocaleString('en-MY')+'</b><i style="width:'+Math.max(2,num(stat(p.id).views)/mx*100)+'%"></i></li>').join('')+'</ul>':'<p class="goal">Belum ada views direkod.</p>')+'</section>'}).join('')+'</div><div class="end"></div>'}
+/* render: the page is rebuilt only when its HTML changes and nobody is typing */
+let shown=null,wait=false;
+function draw(){
+ const h=decodeURIComponent(location.hash.slice(1)),e=document.activeElement;
+ if(shown===h&&e&&/^(TEXTAREA|INPUT|SELECT)$/.test(e.tagName)&&e.type!=='checkbox'&&app.contains(e)){wait=true;return}wait=false;
+ if(!clients().length)return;if(shown!==h){ui.edit=ui.when=null;if(ui.just!==h)ui.just=null}
+ const m=h.match(/^([a-z]+)(?:-(\d{4}-\d\d-\d\d))?$/),p=DB.posts[h]&&post(h);let html;
+ if(p)html=script(p);else if(h==='views')html=best();else if(h==='rekod'&&self.HUB)html=self.HUB.view();else if(m&&DB.clients[m[1]]){const w=m[2]?monday(m[2]):nowWeek(m[1]);html=w?company(m[1],w):home()}else html=home();
+ if(html!==last){const open=[...app.querySelectorAll('details[open]')].map(d=>d.id),fid=app.contains(e)&&e.id,side=app.querySelector('aside')?.scrollTop;app.innerHTML=last=html;open.forEach(i=>$(i)?.setAttribute('open',''));if(shown===h){if(fid)$(fid)?.focus({preventScroll:true});if(side)app.querySelector('aside').scrollTop=side}}
+ if(shown!==h){const was=shown;shown=h;if(was!==null)scrollTo(0,0);app.querySelector('.weeks [aria-current]')?.scrollIntoView({inline:'center',block:'nearest'})}
+}
+let undo=null,hide;const say=(t,back)=>{clearTimeout(hide);undo=back||null;$('msg').innerHTML=t?'<p class="in"><span>'+esc(t)+'</span>'+(back?'<button id="undo">Buat asal</button>':'')+'</p>':'';if(back)hide=setTimeout(()=>say(''),7000)};
+$('msg').addEventListener('click',e=>{if(e.target.id==='undo'&&undo){const u=undo;say('');u()}});
+/* saving: one write at a time for each record; empty values are left out */
+const busy={},next={},timers={};
+const put=(id,ch)=>{DB.status[id]=Object.fromEntries(Object.entries({...stat(id),...ch}).filter(([,v])=>v!==''&&v!=null&&v!==false));memo=null};
+async function save(id,ch){
+ clearTimeout(timers[id]);delete timers[id];put(id,ch);next[id]=1;draw();if(busy[id])return;busy[id]=1;
+ try{while(next[id]){next[id]=0;await db.doc('status/'+id).set({...DB.status[id],at:new Date().toISOString()})}const s=$('saved');if(s)s.textContent='Dah simpan';if(!undo)say('')}
+ catch(e){say('Tak dapat simpan. Semak internet. App akan cuba lagi sendiri.');timers[id]=setTimeout(()=>save(id,{}),5000)}busy[id]=0}
+const later=(id,ch)=>{put(id,ch);const s=$('saved');if(s)s.textContent='Menyimpan…';clearTimeout(timers[id]);timers[id]=setTimeout(()=>save(id,{}),700)};
+addEventListener('visibilitychange',()=>{if(document.hidden)for(const id in timers)save(id,{})});
+const scriptText=p=>p.beats.map(b=>b.p.toUpperCase()+(b.t?' ('+b.t+')':'')+'\n'+b.say+(b.txt?'\nTeks: '+b.txt:'')+(b.see?'\nNampak: '+b.see:'')).join('\n\n');
+/* everything the approver has to read, for one WhatsApp message */
+const mute=b=>b.say[0]==='(';
+function weekText(c,w){
+ const k=DB.clients[c],one=(p,i)=>(i+1)+'. '+p.title+' ('+p.code+', '+len(p)+')\n'+(p.date?'Keluar: '+ld(p.date)+', '+clock(p.time)+'\n':'')+(p.permit&&p.who?'Siapa: '+p.who+'\n':'')+'Idea: '+p.idea+'\n\n'+p.beats.map(b=>b.p.toUpperCase()+(b.who?', '+b.who:'')+': '+b.say+(mute(b)&&b.see?' '+b.see:'')+(b.txt?'\n[Teks di skrin: '+b.txt+']':'')).join('\n')+'\n\nCaption: '+p.caption+(p.check?.length?'\n\nTolong sahkan:\n'+p.check.map(x=>'- '+x).join('\n'):''),line='\n\n--------------------\n\n',m=must(c,w),s=spare(c,w);
+ return k.name+'\nSkrip untuk shoot minggu '+rng(w,4)+': '+m.length+' video'+(s.length?' dan '+s.length+' simpanan':'')+line+m.map(one).join(line)+(s.length?line+'SIMPANAN'+line+s.map((p,i)=>one(p,i+m.length)).join(line):'')}
+const copy=async(b,text,label)=>{const t=b.lastChild;try{await navigator.clipboard.writeText(text);t.textContent='Dah copy'}catch{t.textContent='Tak dapat copy'}setTimeout(()=>t.textContent=label,1800)};
+const cut=id=>[id.slice(0,id.indexOf('-')),id.slice(id.indexOf('-')+1)];
+app.addEventListener('click',async e=>{
+ const g=e.target.closest('a[data-tab]');if(g){const [c,w]=cut(g.hash.slice(1));if(w)ui.seg[c+'-'+w]=g.dataset.tab;return}
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset,h=decodeURIComponent(location.hash.slice(1));
+ if(d.seg){const p=post(h),c=p?p.client:cut(h+'-')[0],w=p?p.wk||(p.date?monday(p.date):nowWeek(c)):h.slice(c.length+1)?monday(h.slice(c.length+1)):nowWeek(c);ui.seg[c+'-'+w]=d.seg;draw()}
+ if(d.all){ui.all=1;draw()}
+ if(d.view){ui.view=d.view;ui.mon=null;draw()}if(d.wk){ui.wk=d.wk;draw()}if(d.mon){ui.mon=d.mon;draw()}
+ if(d.day){ui.wk=monday(d.day);ui.view='minggu';draw();($('d-'+d.day)||app.querySelector('.sec')).scrollIntoView({block:'start'})}
+ if(d.only){ui.only=d.only==='1';store('hub-only',d.only);draw()}
+ if(d.when){ui.when=ui.when===d.when?null:d.when;draw()}
+ if(d.undate)save(d.undate,{date:'',time:''});
+ if(d.edit){ui.edit=ui.edit===d.edit?null:d.edit;draw();if(ui.edit)$('line0')?.scrollIntoView({block:'center'})}
+ if(d.orig){const x={...stat(d.p).edits};delete x[d.orig];save(d.p,{edits:Object.keys(x).length?x:null})}
+ if(d.next){const p=post(d.next),n=nextStep(p);if(n){if(n===2)ui.just=p.id;save(p.id,{s:n})}}
+ if(d.skip){const p=post(d.skip),on=!p.skip;save(p.id,{skip:on});if(on)say('"'+p.title+'" ditanda tak jadi.',()=>save(p.id,{skip:false}))}
+ if(d.ok){const [c,w]=cut(d.ok),l=[...must(c,w),...spare(c,w)].filter(p=>step(p)<1).map(p=>p.id);say(l.length+' skrip ditanda lulus.',async()=>{for(const i of l)await save(i,{s:0})});for(const i of l)await save(i,{s:1})}
+ if(d.allCopy){const [c,w]=cut(d.allCopy);copy(b,weekText(c,w),'Copy skrip untuk '+DB.clients[c].approver)}
+ if(d.read)tele(post(d.read));
+ if(d.copy){const p=post(d.id),cap=d.copy==='caption';copy(b,cap?[p.caption,p.tags].filter(Boolean).join('\n\n'):scriptText(p),cap?'Copy caption':'Copy skrip')}
+});
+app.addEventListener('change',e=>{const t=e.target,id=t.dataset.p;
+ if(t.id==='s'){t.blur();save(id,{s:+t.value})}
+ if(t.dataset.tick)save(t.dataset.tick,{[t.dataset.k]:t.checked});
+ if(t.id==='slot'&&t.value){const [date,time]=t.value.split(' ');t.blur();ui.when=null;save(id,{date,time})}
+ if(t.id==='pd'||t.id==='pt'){const p=post(id),date=$('pd').value,time=$('pt').value;if(date)save(id,date===p.plan&&time===p.ptime?{date:'',time:''}:{date,time})}});
+app.addEventListener('input',e=>{const t=e.target,id=t.dataset.p;
+ if(t.id==='q'){ui.q=t.value;$('res').innerHTML=results();last=''}
+ if(t.id==='note'||t.id==='views'||t.id==='permit')later(id,{[t.id]:t.value.trim()?t.value:''});
+ if(t.dataset.v)later(t.dataset.v,{views:t.value.trim()});
+ if(t.dataset.line){const i=t.dataset.line,from=DB.posts[id].beats[i].say,x={...stat(id).edits};if(t.value.trim()&&t.value!==from)x[i]={from,to:t.value};else delete x[i];later(id,{edits:Object.keys(x).length?x:null})}});
+app.addEventListener('focusout',()=>setTimeout(()=>wait&&draw(),50));addEventListener('hashchange',draw);
+/* teleprompter */
+let z=+store('hub-z')||34,sp=+store('hub-sp')||1,run=0,lock=null;const T=$('tele'),R=$('roll'),size=n=>{z=Math.min(72,Math.max(22,z+n));R.style.setProperty('--z',z+'px');store('hub-z',z)},pace=n=>{sp=Math.min(2.4,Math.max(.4,Math.round((sp+n)*10)/10));store('hub-sp',sp)};
+const stop=()=>{run=0;$('go').textContent='Mula';$('go').setAttribute('aria-pressed','false')};
+function tele(p){R.innerHTML=p.beats.map(b=>'<p><small>'+esc(b.p)+(b.who?', '+esc(b.who):'')+'</small>'+esc(b.say)+'</p>').join('');size(0);stop();T.showModal();R.scrollTop=0;try{navigator.wakeLock?.request('screen').then(l=>lock=l,()=>{})}catch{}}
+$('sm').onclick=()=>size(-4);$('lg').onclick=()=>size(4);$('slow').onclick=()=>pace(-.2);$('fast').onclick=()=>pace(.2);$('x').onclick=()=>T.close();T.addEventListener('close',()=>{stop();lock?.release?.().catch(()=>{});lock=null});
+$('go').onclick=()=>{if(run)return stop();const me=run=Math.random();$('go').textContent='Berhenti';$('go').setAttribute('aria-pressed','true');let t0=performance.now(),y=R.scrollTop;const f=t=>{if(run!==me)return;y+=(t-t0)/1000*z*1.05*sp;t0=t;if(Math.abs(R.scrollTop-y)>40)y=R.scrollTop;R.scrollTop=y;if(R.scrollTop+R.clientHeight>=R.scrollHeight-2)return stop();requestAnimationFrame(f)};requestAnimationFrame(f)};
+/* data */
+(async()=>{
+ const slow=setTimeout(()=>say('Lambat sikit. Masih cuba sambung ke content anda…'),10000);
+ db=await self.claude?.use?.('db').catch(()=>null)??null;
+ if(!db){clearTimeout(slow);app.innerHTML='<p class="in none">Tak dapat buka content di sini. Buka link ini dalam Safari atau Chrome, dan log masuk claude.ai dengan akaun yang sama seperti di PC.</p>';return}
+ const need=Object.keys(DB);
+ need.forEach(k=>db.collection(k).limit(1000).onSnapshot(s=>{
+  const o={};s.docs.forEach(d=>o[d.id]=d.data());if(k==='status')for(const i of new Set([...Object.keys(busy),...Object.keys(timers)]))if(busy[i]||next[i]||timers[i])o[i]=DB.status[i];DB[k]=o;memo=null;
+  if(!s.metadata.fromCache)seen[k]=1;if(need.every(x=>seen[x])&&!live){live=true;clearTimeout(slow);say('')}
+  if(live&&!clients().length)app.innerHTML='<p class="in none">Belum ada content. Minta Claude hantar skrip pertama ke Content hub.</p>';else draw();
+ },()=>{clearTimeout(slow);live=false;say('Sambungan terputus. Apa yang anda nampak mungkin lama. Buka semula app ini.');draw()}));
+})();
+}
+</script></body></html>
